@@ -28,6 +28,7 @@ The family (rendered as 8-bit "1UP/2UP/3UP/4UP" player sprites):
 npm install
 npm run dev        # Vite dev server on :5173 (proxies /api -> :3001)
 npm run server     # Express API on :3001 (writes server/events.data.json)
+npm run test:all   # whole pyramid + lint in one go (jest && playwright test && eslint .)
 npm test           # all Jest unit + integration tests (e2e/ is excluded)
 npm run test:e2e   # Playwright E2E (auto-starts BOTH servers)
 npm run lint       # ESLint (must stay clean)
@@ -123,8 +124,8 @@ pills are colored per category with an emoji injected via
 
 ## Testing conventions
 
-- Keep **`npm test`, `npm run test:e2e`, and `npm run lint` all green** before
-  considering a change done.
+- Keep the suite green before considering a change done — run **`npm run test:all`**
+  (jest + playwright + eslint), or the three individually.
 - Event bars are found in tests by `data-testid="event-pill"`; assert spans/start
   via `data-span` / `data-start` (events are NOT inside `[data-date]` cells — they
   live in the week overlay).

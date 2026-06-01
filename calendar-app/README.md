@@ -28,6 +28,8 @@ npm run dev      # app on http://localhost:5173 (proxies /api -> :3001)
 | **E2E** | Playwright | Real browser: add → persist → delete, month nav | `npm run test:e2e` |
 
 ```bash
+npm run test:all  # the whole pyramid + lint in one go (jest -> playwright -> eslint)
+
 npm test          # all Jest unit + integration tests (e2e/ is ignored)
 npm run test:e2e  # Playwright; auto-starts both servers
 npm run lint      # ESLint

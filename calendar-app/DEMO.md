@@ -51,6 +51,9 @@ Live app: **http://localhost:5173** (`npm run server` + `npm run dev`)
   - *E2E:* real browser — add → reload (persists) → edit → delete, multi-day spans, nav
 - **0 lint errors**, clean production build
 
+> **Run it live:** `cd calendar-app && npm run test:all`
+> (runs jest → playwright → eslint and ends all-green)
+
 ## 🛠️ Technical highlights
 
 - **Procedural pixel-art sprites** — a generator (`tools/gen-sprites.mjs`) draws

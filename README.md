@@ -31,6 +31,9 @@ Full pyramid, all green:
 
 ```bash
 cd calendar-app
+npm run test:all  # everything in one command: jest -> playwright -> eslint
+
+# or individually:
 npm test          # Jest unit + integration
 npm run test:e2e  # Playwright end-to-end
 npm run lint      # ESLint
