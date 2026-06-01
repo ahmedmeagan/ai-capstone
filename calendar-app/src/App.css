@@ -1,0 +1,484 @@
+/* ===== 80s arcade theme — components ===== */
+
+.app > p {
+  font-size: 22px;
+  color: var(--cloud);
+  text-shadow: 2px 2px 0 var(--ink);
+  margin: 0 0 20px;
+}
+
+/* ---- Player bar (1UP / 2UP) ---- */
+.player-bar {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 8px 0 24px;
+}
+
+.player-bar__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.player-bar__score {
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--cloud);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.player-bar__name {
+  font-family: var(--display);
+  font-size: 11px;
+  color: var(--coin);
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.pixel-sprite {
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+/* ---- Event form ---- */
+.event-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--brick);
+  border: 4px solid var(--ink);
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.25),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.2),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
+  padding: 16px;
+  margin: 0 0 24px;
+}
+
+.event-form label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--display);
+  font-size: 10px;
+  color: var(--cloud);
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.event-form input,
+.event-form select {
+  font-family: var(--body);
+  font-size: 18px;
+  padding: 6px 8px;
+  border: 3px solid var(--ink);
+  background: var(--cloud);
+  color: var(--ink);
+}
+
+.event-form input:focus,
+.event-form select:focus {
+  outline: 3px solid var(--coin);
+}
+
+.event-form button[type='submit'] {
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--coin);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.event-form button[type='submit']:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.event-form button[type='submit']:disabled {
+  background: var(--coin-dark);
+  cursor: not-allowed;
+}
+
+.event-form__error,
+.event-calendar__error {
+  flex-basis: 100%;
+  font-family: var(--body);
+  font-size: 20px;
+  color: var(--cloud);
+  background: var(--brick-dark);
+  border: 3px solid var(--ink);
+  padding: 6px 10px;
+  margin: 4px 0 0;
+}
+
+/* ---- Calendar shell + nav ---- */
+.calendar {
+  background: var(--pipe);
+  border: 4px solid var(--ink);
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.25),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.25),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
+  padding: 14px;
+}
+
+.calendar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calendar__nav button {
+  font-family: var(--display);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--coin);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.calendar__nav button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.calendar__title {
+  flex: 1;
+}
+
+/* ---- Month grid ---- */
+.month-grid {
+  display: grid;
+  gap: 4px;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+}
+
+.month-grid__header,
+.month-grid__week {
+  display: grid;
+  /* minmax(0,1fr) lets cells shrink so their contents can't force overflow */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* each week is the positioning context for its spanning-events overlay */
+.month-grid__week {
+  position: relative;
+}
+
+/* events overlay: a 7-col grid aligned with the day cells, sitting below the
+   day numbers, where each event bar is placed by grid-column span + lane */
+.month-grid__events {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 4px;
+  grid-auto-rows: 22px;
+  row-gap: 3px;
+  pointer-events: none;
+}
+
+.event-bar {
+  pointer-events: auto;
+  min-width: 0;
+  overflow: hidden;
+  align-self: start;
+}
+
+.event-bar__cont {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.month-grid__weekday {
+  font-family: var(--display);
+  font-size: 10px;
+  color: var(--ink);
+  background: var(--coin);
+  padding: 8px 0;
+}
+
+.day-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 134px;
+  background: var(--cloud);
+  border: 2px solid var(--ink);
+  padding: 3px;
+  text-align: left;
+  overflow: hidden;
+  transition: transform 0.05s ease;
+}
+
+.day-cell--muted {
+  background: #cdd3da;
+  color: #7b828c;
+}
+
+.day-cell--today {
+  background: var(--coin);
+  box-shadow: inset 0 0 0 3px var(--brick);
+}
+
+.day-cell__number {
+  font-family: var(--display);
+  font-size: 11px;
+  display: inline-block;
+  padding: 2px 3px;
+}
+
+/* ---- Event pills (category-coloured, emoji via ::before) ---- */
+.day-cell__events {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event-pill {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.05;
+  color: var(--cloud);
+  border: 2px solid var(--ink);
+  padding: 1px 3px;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.event-pill__who {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.event-pill__who-sprite {
+  height: 24px;
+  width: auto;
+}
+
+.event-pill__label {
+  flex: 1;
+  min-width: 0; /* allow the label to shrink so ellipsis works inside the cell */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-pill__label::before {
+  margin-right: 3px;
+}
+
+.event-pill--sports {
+  background: var(--pipe-dark);
+}
+.event-pill--sports .event-pill__label::before {
+  content: '⚽';
+}
+
+.event-pill--school {
+  background: var(--sky-dark);
+}
+.event-pill--school .event-pill__label::before {
+  content: '🏫';
+}
+
+.event-pill--party {
+  background: var(--brick);
+}
+.event-pill--party .event-pill__label::before {
+  content: '🎂';
+}
+
+.event-pill--doctor {
+  background: #1f8a8a;
+}
+.event-pill--doctor .event-pill__label::before {
+  content: '🩺';
+}
+
+.event-pill--dentist {
+  background: #4a6a8a;
+}
+.event-pill--dentist .event-pill__label::before {
+  content: '🦷';
+}
+
+.event-pill--other {
+  background: #6a4fb3;
+}
+.event-pill--other .event-pill__label::before {
+  content: '⭐';
+}
+
+.event-pill__delete {
+  flex-shrink: 0;
+  font-family: var(--display);
+  font-size: 9px;
+  color: var(--cloud);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+/* ---- Who multi-select dropdown ---- */
+.event-form__field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.event-form__field-label {
+  font-family: var(--display);
+  font-size: 10px;
+  color: var(--cloud);
+  text-shadow: 1px 1px 0 var(--ink);
+}
+
+.who-select {
+  position: relative;
+}
+
+.who-select__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 140px;
+  font-family: var(--body);
+  font-size: 18px;
+  padding: 6px 10px;
+  border: 3px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.who-select__toggle:focus-visible {
+  outline: 3px solid var(--coin);
+}
+
+.who-select__summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+.who-select__panel {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  padding: 4px;
+}
+
+/* override .event-form label (white text) — these sit on a white panel */
+.event-form .who-select__option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--body);
+  font-size: 20px;
+  color: var(--ink);
+  text-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.event-form .who-select__option:hover {
+  background: var(--coin);
+}
+
+.who-select__option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pipe-dark);
+}
+
+/* ---- 12-hour time picker ---- */
+.time-select {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-select select {
+  font-family: var(--body);
+  font-size: 18px;
+  padding: 6px 4px;
+  border: 3px solid var(--ink);
+  background: var(--cloud);
+  color: var(--ink);
+}
+
+.time-select__colon {
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--cloud);
+}
+
+.event-form__cancel {
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--cloud);
+  background: var(--brick-dark);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.event-form__cancel:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.event-pill {
+  cursor: pointer;
+}
+
+.event-pill__delete:hover {
+  color: var(--coin);
+}
+
+@media (max-width: 640px) {
+  .day-cell {
+    min-height: 90px;
+  }
+  .event-pill {
+    font-size: 14px;
+  }
+}
