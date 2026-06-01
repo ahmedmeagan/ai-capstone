@@ -11,6 +11,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:e2e": "playwright test",
+    "test:all": "jest && playwright test && eslint .",
     "server": "node server/index.js"
   },
   "dependencies": {
