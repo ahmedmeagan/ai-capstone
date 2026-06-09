@@ -16,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'on-first-retry',
+    // PW_SLOWMO (ms) slows each action so a headed run is watchable in a demo.
+    launchOptions: { slowMo: Number(process.env.PW_SLOWMO || 0) },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

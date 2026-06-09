@@ -11,7 +11,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:e2e": "playwright test",
-    "test:all": "jest && playwright test && eslint .",
+    "test:all": "jest && PW_SLOWMO=450 playwright test --headed && eslint .",
     "server": "node server/index.js"
   },
   "dependencies": {
